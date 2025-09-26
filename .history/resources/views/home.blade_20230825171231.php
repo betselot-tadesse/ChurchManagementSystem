@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Laravel</title>
+
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link href="https://fonts.bunny.net/css?family=figtree:400,600&display=swap" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+        <style>
+            /* Custom CSS to set a fixed height for the carousel images */
+            .carousel-item img {
+                max-height: 700px; /* Set the desired height */
+                object-fit: cover; /* Maintain aspect ratio and cover the container */
+            }
+            li a{
+                color:white;
+            }
+        </style>
+    </head>
+    <body>
+      
+      @include('header')
+            <section class="container" style="padding-top: 200px;">
+                <div class="row">
+                    <!-- Contact Form -->
+
+                        <div class="col"></div>
+                        <div class="col">
+                            @if(session('success'))
+                            <div class="alert alert-success">
+                                {{ session('success') }}
+                            </div>
+                        @endif
+                            <h2>Tiyake Teyiku</h2>
+                            <form method="POST" action="{{ route('store_question') }}" enctype="multipart/form-data">
+                                @csrf
+
+                                <div class="form-group">
+                                    <label for="question">ጥያቄዎች</label>
+                                    <textarea class="form-control" id="message" name="question" rows="4" placeholder="Enter your questions" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">ጥያቄዎችን ይላኩ</button>
+                            </form>
+                        </div>
+                        <div class="col"></div>
+
+
+                    </div>
+
+            </section>
+
+            <br>
+            <hr>
+            <footer class="footer pt-3 pb-5" style="background-color: rgb(17, 75, 141);">
+                <div class="container">
+                    <div class="row">
+
+                        <div class="col-md-4">
+                            <h4 class="footer-logo"><img src="{{ asset('image/logo.jpg') }}" alt="Church Icon" class="mr-2" width="50" height="50" style="border-radius:50%;box-shadow: 0px 0px 28px -3px rgb(9, 174, 224);" >
+                                Iyesus Church</h4>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+                        </div>
+                        <div class="col-md-4">
+                            <h4>Quick Links</h4>
+                            <ul class="footer-links">
+                                <li><a href="#">መግቢያ</a></li>
+                                <li><a href="#">ስለኛ</a></li>
+                                <li><a href="#">በዓላቶችህ</a></li>
+                                <li><a href="#">ያግኙን</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h4>አኛን</h4>
+                            <ul class="footer-social-icons list-inline">
+                                <li class="list-inline-item text-danger"><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                                <li class="list-inline-item"><a href="#"><i class="fab fa-twitter"></i></a></li>
+                                <li class="list-inline-item"><a href="#"><i class="fab fa-instagram"></i></a></li>
+                                <li class="list-inline-item"><a href="#"><i class="fab fa-youtube"></i></a></li>
+                                <li class="list-inline-item"><a href="#"><i class="fab fa-linkedin"></i></a></li>
+                                <li class="list-inline-item"><a href="#"><i class="fab fa-tiktok"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        {{-- </div> --}}
+        <script src="https://kit.fontawesome.com/a076d05399.js"></script> <!-- Font Awesome Icons -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    </body>
+</html>
